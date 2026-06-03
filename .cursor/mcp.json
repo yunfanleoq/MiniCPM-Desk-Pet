@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "codegraph": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@colbymchenry/codegraph",
+        "serve",
+        "--mcp",
+        "--no-watch",
+        "--path",
+        "I:\\cursorProjects\\MiniCPM-Desk-Pet"
+      ]
+    }
+  }
+}

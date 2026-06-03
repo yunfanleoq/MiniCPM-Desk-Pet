@@ -1,0 +1,39 @@
+---
+description: MiniCPM Desk Pet architecture constraints and high-risk boundaries
+alwaysApply: true
+---
+
+# Architecture Constraints
+
+## Two-process model
+
+- Electron host (`clawd-on-desk/`) + inference sidecar (`minicpm-sidecar/`)
+- Clawd HTTP: `127.0.0.1:23333-23337` — agent events only
+- Sidecar API: `127.0.0.1:18765` — model/chat/onboarding only
+
+## Sidecar
+
+- No PyTorch/torch in gateway; all ML in `llama-server` binary
+- Gateway translates OpenAI SSE ↔ pet SSE; do not change Electron protocol without ADR
+
+## Settings
+
+- Clawd prefs: `prefs.js` → `settings-controller.js` → `settings-store.js` only
+- MiniCPM prefs: `minicpm-prefs.json` via `mergeMinicpmPrefs()` only
+
+## Hooks
+
+- Hook scripts: Node built-ins + hooks shared utils only
+- Claude hook arrays: append only, never overwrite
+
+## Paths
+
+- Always `path.join(__dirname, ...)`
+- Windows builds: separate x64 and ARM64 installers
+
+## Tests before PR
+
+```bash
+cd clawd-on-desk && npm test
+cd minicpm-sidecar && uv run pytest -q
+```

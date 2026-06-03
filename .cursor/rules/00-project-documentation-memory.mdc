@@ -1,0 +1,19 @@
+---
+description: Use Obsidian docs as MiniCPM Desk Pet long-term documentation and memory source
+alwaysApply: true
+---
+
+# Project Documentation And Memory
+
+- Always respond in Chinese for this project unless the user writes in another language.
+- Treat `docs/` as the Obsidian Vault and long-term documentation center.
+- Before architecture, planning, sidecar, settings, hooks, or onboarding work, check relevant files under `docs/`.
+- After important changes, update the matching category in `docs/` and add a dev log entry when appropriate.
+- Put major decisions in `docs/09-ADR架构决策/`.
+- Put plans in `docs/01-需求与计划/`.
+- Put system designs in `docs/02-架构设计/`.
+- Use CodeGraph (`codegraph context` / `codegraph impact`) before large refactors in `state.js`, `settings-controller.js`, `server.js`, or `minicpm-chat.js`.
+- Settings writes must go through `settings-controller.js`; MiniCPM prefs must use `mergeMinicpmPrefs()` in `minicpm-chat.js`.
+- Do not commit `models/`, userData paths, `.codegraph/`, or build artifacts.
+- Use global MCP `cursor-memory` for quick recall; formal rules belong in `docs/`.
+- Read `clawd-on-desk/AGENTS.md` before modifying state machine, permissions, windows, or hooks.
